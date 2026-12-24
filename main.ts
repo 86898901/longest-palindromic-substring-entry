@@ -46,10 +46,10 @@ function solve(input: Uint8Array): string {
 }
 
 const [inputDir = '/input', outputDir = '/output'] = process.argv.slice(2);
-mkdirSync(outputDir, { recursive: true });
 for (const file of readdirSync(inputDir)) {
   if (!file.endsWith('.in')) continue;
-  const input = readFileSync(join(inputDir, file));
+  const answers = solve(readFileSync(join(inputDir, file)));
   const outputName = file.slice(0, -3) + '.out';
-  writeFileSync(join(outputDir, outputName), solve(input));
+  mkdirSync(outputDir, { recursive: true });
+  writeFileSync(join(outputDir, outputName), answers);
 }
